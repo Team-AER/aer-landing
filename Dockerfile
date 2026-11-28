@@ -11,7 +11,7 @@ ARG SENTRY_ENVIRONMENT="production"
 ARG SENTRY_RELEASE=""
 RUN GLITCHTIP_TUNNEL="$GLITCHTIP_TUNNEL" GLITCHTIP_DSN="$GLITCHTIP_DSN" SENTRY_ENVIRONMENT="$SENTRY_ENVIRONMENT" SENTRY_RELEASE="$SENTRY_RELEASE" npm run build && npm test
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.30-alpine
 
 # Runs as uid 101 (nginx) and listens on 8080 by default — no root, no setcap.
 USER 101:101
