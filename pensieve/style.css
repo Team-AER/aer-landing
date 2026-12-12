@@ -438,6 +438,14 @@ kbd { font: 500 11px/1.4 var(--font-body); padding: 1px 5px; border: 1px solid v
 .code__btn[data-copied] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); animation: copied 0.32s cubic-bezier(0.3, 1.4, 0.5, 1); }
 @keyframes copied { from { transform: scale(0.92); } }
 
+/* Apple apps: the Mac screen with the iPhone in front of it. */
+.devices { position: relative; margin: 0; padding: 0 0 56px; }
+.devices__mac { display: block; width: 92%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 24px 48px -28px rgba(27, 26, 23, 0.45); }
+.devices__phone { position: absolute; right: 0; bottom: 30px; width: 27%; height: auto; border: 5px solid #1B1A17; border-radius: 16% / 7.4%; background: #1B1A17; box-shadow: 0 22px 40px -20px rgba(27, 26, 23, 0.55); }
+.devices__cap { margin-top: 18px; max-width: 60%; color: var(--muted); font-size: 13.5px; line-height: 1.45; text-wrap: pretty; }
+.sec__after a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.hero__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
 /* Closing */
 .close { padding: clamp(64px, 9vw, 120px) 0; background: var(--panel); }
 .close__grid { display: grid; grid-template-columns: calc(var(--pane-nav) + var(--pane-list)) minmax(0, 1fr); align-items: end; gap: 24px 0; }

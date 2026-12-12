@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..600&amp;family=Instrument+Sans:wght@400..600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/shared/base.css?v=20261017">
-<link rel="stylesheet" href="/pensieve/style.css?v=20261024r2">
+<link rel="stylesheet" href="/pensieve/style.css?v=20261213">
 <noscript><style>.r-stories:not([data-order]) .r-story { order: var(--rank); animation: none; } .r-stories:not([data-bars]) .r-aff i { transform: scaleX(var(--m)); animation: none; } .r-stories:not([data-bars]) .r-aff-n { opacity: 1; animation: none; }</style></noscript>
 </head>
 <body>
@@ -70,6 +70,7 @@
       <span>Pensieve</span>
     </a>
     <nav id="pn-menu" class="pn__menu" hidden aria-label="Sections">
+      <a href="#apps">iPhone, iPad, Mac</a>
       <a href="#paper">The paper</a>
       <a href="#memory">Memory</a>
       <a href="#sync">Sync and save</a>
@@ -95,7 +96,7 @@
             <a class="btn btn--primary btn--lg" href="https://pensieve.brainfc.uk">Open Pensieve</a>
             <a class="btn btn--lg" href="https://github.com/Team-AER/pensieve">Get the code</a>
           </div>
-          <p class="hero__note">Version 0.1.0, alpha, MIT licence. Accounts on the live instance are by invitation from its admin; anyone can run their own.</p>
+          <p class="hero__note">Version 0.1.0, alpha, MIT licence. Accounts on the live instance are by invitation from its admin; anyone can run their own. <a href="#apps">Pensieve Reader</a>, the native app for iPhone, iPad and Mac, is coming to the App Store.</p>
         </div>
       </div>
 
@@ -284,6 +285,30 @@
           </div>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="apps" class="sec sec--panel" aria-labelledby="apps-title">
+    <div class="wrap sec__grid">
+      <h2 id="apps-title" class="sec__title">On iPhone, iPad and Mac</h2>
+      <div class="sec__words" data-reveal>
+        <p class="sec__lead">Pensieve Reader is the native app for Apple devices. It reads your feeds on its own, or signs in to a Pensieve server. Summaries, topics and story groups are made on the device by Apple Intelligence, and nothing goes to a server unless you turn that on.</p>
+        <ul class="feats" role="list" data-reveal>
+          <li><b>Summaries on the device.</b> Apple’s on-device model writes each story’s summary, why it matters and its tags, and builds the paper from them. This needs a device with Apple Intelligence.</li>
+          <li><b>With or without a server.</b> Subscribe to feeds straight from the app, or sign in to your Pensieve server, which then keeps your feeds, folders and read and star state.</li>
+          <li><b>In step through iCloud.</b> Notes, interests, reading position and the summaries one device has already made follow you to the others, in your private iCloud database.</li>
+          <li><b>Ask and listen.</b> Ask about an article and the answer cites the paragraphs it used. Have the paper read aloud while you do something else.</li>
+          <li><b>Made for each device.</b> Three panes on Mac and iPad, a tab bar on iPhone, widgets, Spotlight, Shortcuts and a share extension for saving pages.</li>
+        </ul>
+        <p class="sec__after">For iOS, iPadOS and macOS 27.2 or later. Coming to the App Store; read the <a href="/pensieve/privacy/">privacy policy</a>.</p>
+      </div>
+      <div class="sec__show" data-reveal>
+        <figure class="devices">
+          <img class="devices__mac" src="/pensieve/assets/mac-paper.webp" width="1440" height="900" loading="lazy" alt="Pensieve Reader on Mac: the paper, with the day’s stories in sections and a summary for each">
+          <img class="devices__phone" src="/pensieve/assets/iphone-article.webp" width="660" height="1434" loading="lazy" alt="Pensieve Reader on iPhone: an article with its on-device summary, why it matters and tags">
+          <figcaption class="devices__cap">Real screens. Every summary and tag here was written by the on-device model.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -508,7 +533,7 @@
         <li><span class="steps__n" aria-hidden="true">1</span><div><b>Subscribe, or import an OPML file.</b> Pensieve polls each feed adaptively, with conditional fetches, and finds feeds from a site address.</div></li>
         <li><span class="steps__n" aria-hidden="true">2</span><div><b>Workers do the fetching.</b> The fetch worker parses new items; the capture worker archives the pages you save.</div></li>
         <li><span class="steps__n" aria-hidden="true">3</span><div><b>The AI worker, if you connected a gateway,</b> files, groups and summarises the new items, and the paper is built from what it made.</div></li>
-        <li><span class="steps__n" aria-hidden="true">4</span><div><b>You read.</b> In the three-pane web app, the installable PWA on your phone, or a native client over sync.</div></li>
+        <li><span class="steps__n" aria-hidden="true">4</span><div><b>You read.</b> In the three-pane web app, the installable PWA on your phone, Pensieve Reader on iPhone, iPad and Mac, or another native client over sync.</div></li>
       </ol>
     </div>
   </section>
@@ -558,6 +583,7 @@
         <li><a href="https://github.com/Team-AER/pensieve">Source on GitHub</a></li>
         <li><a href="https://github.com/Team-AER/pensieve/blob/main/LICENSE">MIT licence</a></li>
         <li><a href="https://pensieve.brainfc.uk">Open Pensieve</a></li>
+        <li><a href="/pensieve/privacy/">Pensieve Reader privacy policy</a></li>
       </ul>
     </div>
     <div>
