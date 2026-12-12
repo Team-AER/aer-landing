@@ -94,6 +94,9 @@ const PROJECT_GROUPS = [
   {
     id: "run", num: "03", title: "Run & secure", bar: "var(--gr-purple-500)",
     items: [
+      { key: "opngate", title: "opngate", page: "/opngate/", code: "https://github.com/Team-AER/opngate", authors: ["prakhar"],
+        line: "Manage your OPNsense firewall, check traffic and find DHCP leases from iPhone or iPad.",
+        meta: ["iOS", "iPadOS", "MIT"], pal: ["#0A141F", "#F4F7FC", "#FF9344", "#85B8FF"], mini: "opngate" },
       { key: "avifors", title: "Avifors", page: "/avifors/", code: "https://github.com/Team-AER/avifors", authors: ["prakhar"],
         line: "Demand-loaded GPU inference: vLLM, image and speech workers share one card under bounded leases.",
         meta: ["Python", "One GPU, many models", "MIT"], pal: ["#121417", "#E6E8EB", "#FFB020", "#2DD4BF"], mini: "avifors", dark: true },
@@ -427,6 +430,14 @@ function Mini({ kind }) {
   const bars = (n, shortAt = []) => Array.from({ length: n }, (_, i) => <b key={i} className={shortAt.includes(i) ? "m-short" : undefined} />);
   const wave = (n) => Array.from({ length: n }, (_, i) => <i key={i} style={{ "--k": i }} />);
   switch (kind) {
+    case "opngate": return (
+      <div className="mini mini--gateway">
+        <svg viewBox="0 0 200 100" aria-hidden="true" width="100%" height="100%">
+          <path d="M10 76L27 71L45 30L62 36L79 64L96 59L113 74L130 54L147 12L164 36L180 27L194 44" stroke="#FF9344" strokeWidth="4" strokeLinejoin="round" fill="none"/>
+          <path d="M10 87L36 77L59 84L89 74L110 81L134 56L155 78L178 68L194 72" fill="none" stroke="#85B8FF" strokeDasharray="5 3" strokeWidth="3"/>
+        </svg>
+      </div>
+    );
     case "pensieve": return (
       <div className="mini mini--reader">
         <div className="m-rail"><b /><b /><b /><b /></div>

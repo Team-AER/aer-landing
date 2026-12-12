@@ -26,6 +26,7 @@ Other app pages use HTML, CSS and vanilla JavaScript.
 | --- | --- |
 | `/` | Team introduction and project catalogue |
 | `/pensieve/` | Feed reader, personalized daily paper and reading memory |
+| `/opngate/` | Native OPNsense client, [privacy](opngate/privacy/) and [support](opngate/support/) |
 | `/hedwig/` | Unified self-hosted webmail; built on MailFlow |
 | `/quill/` | Meeting transcription, speaker separation, slides and grounded notes |
 | `/accio/` | Research across documents and the web with cited reports |

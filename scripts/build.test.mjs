@@ -87,3 +87,19 @@ test('Muffliato samples retain Parakeet transcripts and original audio without p
     }
   }
 });
+
+test('opngate links to its privacy, support, and first-party tour assets', async () => {
+  assert.match(await read('aer.app.html'), /href="\/opngate\/"/);
+  const landing = await read('opngate/index.html');
+  for (const section of ['privacy', 'support']) {
+    const url = '/opngate/' + section + '/';
+    assert.ok(landing.includes('href="' + url + '"'));
+    const page = await read('opngate/' + section + '/index.html');
+    assert.ok(page.includes('href="https://aer.app' + url + '"'));
+    assert.doesNotMatch(page, /href="[^"]+\.md"/);
+  }
+  const files = await readdir(new URL('opngate/assets/', dist));
+  for (const asset of ['tour.mp4', 'mark.png', 'tablet.webp', 'home.webp', 'devices.webp', 'events.webp', 'kea.webp', 'firmware.webp']) {
+    assert.ok(files.includes(asset), asset);
+  }
+});

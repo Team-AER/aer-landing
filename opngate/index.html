@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>opngate — OPNsense for iPhone and iPad</title><meta name="description" content="A native, open-source OPNsense client. Monitor WAN traffic, manage Kea DHCP and review firewall events from iPhone and iPad.">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a141f">
+<link rel="canonical" href="https://aer.app/opngate/">
+<meta property="og:title" content="opngate — OPNsense for iPhone and iPad"><meta property="og:description" content="A native, open-source OPNsense client. Monitor WAN traffic, manage Kea DHCP and review firewall events from iPhone and iPad.">
+<meta property="og:image" content="https://aer.app/opngate/assets/social.jpg">
+<meta property="og:url" content="https://aer.app/opngate/">
+<link rel="icon" href="/opngate/assets/mark.png"><link rel="apple-touch-icon" href="/opngate/assets/mark.png">
+<link rel="preload" as="font" href="/assets/fonts/space-grotesk-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shared/base.css?v=20261017">
+<link rel="stylesheet" href="/opngate/style.css?v=20261212">
+<script src="/shared/shell.js?v=20261017" defer></script>
+<script src="/opngate/page.js?v=20261212" defer></script>
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="aer-strip"><div class="wrap"><a href="/"><img class="aer-strip__mark" src="/assets/brand/icon-192-20261010.png" width="24" height="24" alt="">Team AER</a><a href="/#projects">All apps ↗</a></div></div>
+<header class="mast wrap"><a class="brand" href="/opngate/"><img src="/opngate/assets/mark.png" alt="" width="48" height="48">opngate</a>
+<nav aria-label="Product"><a href="/opngate/#explore">Features</a><a href="/opngate/support/">Support</a><a href="/opngate/privacy/">Privacy</a><a class="source" href="https://github.com/Team-AER/opngate">GitHub ↗</a></nav></header>
+<main id="main"><section class="stage"><div class="wrap split">
+<div class="copy"><h1>OPNsense<br>in your pocket.</h1>
+<p>Watch traffic, find a DHCP lease and manage your firewall directly from iPhone or iPad.</p>
+<div class="actions"><a class="play" href="assets/tour.mp4"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 2L18 10 4 18Z" fill="currentColor"/></svg>Watch the tour <small>0:30</small></a><a href="#explore">Explore features ↓</a></div>
+<p class="note">Free and open source · iOS and iPadOS 26+</p></div>
+<div class="visual"><svg class="routes" viewBox="0 0 800 800" aria-hidden="true"><defs><path id="trace" d="M680 201A316 316 0 1 0 751 400H441"/></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<use href="#trace"/><use href="#trace" transform="translate(32 32) scale(.92)"/><use href="#trace" transform="translate(64 64) scale(.84)"/><use href="#trace" transform="translate(96 96) scale(.76)"/></g>
+<g fill="currentColor"><circle r="7" cx="680" cy="201"/><circle r="5" cx="629" cy="217"/><circle r="4" cx="578" cy="233"/><circle r="4" cx="527" cy="249"/></g></svg>
+<div class="phone"><img src="assets/home.webp" width="792" height="1720" fetchpriority="high" alt="opngate dashboard with inbound and outbound traffic, memory, disk, temperature and three gateways"></div></div></div></section>
+<section class="feature wrap" id="explore"><div><h2>Inside the firewall</h2>
+<p class="lede">Choose a task to see the app with sample data.</p>
+<div class="choices"><button type="button" data-shot="devices" aria-pressed="true" aria-controls="example"><span>Find a device</span><span class="description">Look up a host by name or address. Check which network it joined and whether its IP is reserved.</span></button><button type="button" data-shot="kea" aria-pressed="false" aria-controls="example"><span>Manage Kea DHCP</span><span class="description">Inspect IPv4 and IPv6 leases, edit reservations and review changes before applying them.</span></button><button type="button" data-shot="events" aria-pressed="false" aria-controls="example"><span>Trace a firewall event</span><span class="description">Filter recent traffic by address, rule, interface or protocol. See which connections passed and which were blocked.</span></button><button type="button" data-shot="firmware" aria-pressed="false" aria-controls="example"><span>Plan a firmware update</span><span class="description">Check the installed build, inspect available updates and review the operation before starting.</span></button></div></div><div class="example"><div class="phone"><img id="example" src="assets/devices.webp" width="792" height="1720" loading="lazy" alt="Device list showing hostnames and DHCP assignments"></div></div></section>
+<section class="wide"><div class="wrap"><h2>More room on iPad.</h2><p class="lede">Keep the sidebar in view as you move between interfaces, services and VPNs.</p><img class="tablet" src="assets/tablet.webp" loading="lazy" alt="opngate running on an iPad Air with the sidebar open beside a wide WAN chart" width="1440" height="1000"></div></section>
+<section class="details wrap"><h2>Before you connect</h2><div>
+<details open><summary>Where does my data go?</summary><p>opngate connects directly to the firewall you choose over HTTPS. Saved secrets stay in the device Keychain. Read our <a href="privacy/">privacy policy</a>.</p></details>
+<details><summary>Can I try it without a router?</summary><p>Choose Explore demo at sign-in. The built-in guest account opens a read-only sample network on your device. When you’re ready, exit the demo and enter a reachable OPNsense address.</p></details>
+<details><summary>What does it cost?</summary><p>Every firewall feature is free. A one-time purchase at any supporter level unlocks Cobalt, Violet and Graphite themes and the Supporter badge. US prices are $1, $5 and $10. Regional prices vary.</p></details>
+<details><summary>How do I get the app?</summary><p>The first App Store release is in preparation. You can <a href="https://github.com/Team-AER/opngate">build the open-source app in Xcode</a> now. See <a href="support/">connection and sign-in help</a> for setup.</p></details>
+</div></section>
+<dialog aria-label="opngate product tour"><form method="dialog"><button aria-label="Close tour">×</button></form><video controls playsinline preload="none" aria-label="30-second opngate tour" src="assets/tour.mp4"></video></dialog></main>
+<footer class="wrap finish"><div><a class="brand" href="/opngate/"><img src="/opngate/assets/mark.png" width="38" height="38" alt="">opngate</a>
+<p>An independent open-source client from <a href="/">Team AER</a>.<br>Unaffiliated with the OPNsense project.</p></div>
+<nav aria-label="Resources"><a href="/opngate/privacy/">Privacy policy</a><a href="/opngate/support/">Support</a><a href="https://github.com/Team-AER/opngate">Source code ↗</a></nav></footer>
+</body></html>
