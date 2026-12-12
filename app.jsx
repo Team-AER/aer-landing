@@ -94,7 +94,7 @@ const PROJECT_GROUPS = [
   {
     id: "run", num: "03", title: "Run & secure", bar: "var(--gr-purple-500)",
     items: [
-      { key: "opngate", title: "opngate", page: "/opngate/", code: "https://github.com/Team-AER/opngate", authors: ["prakhar"],
+      { key: "opngate", title: "OPNGate", page: "/opngate/", code: "https://github.com/Team-AER/opngate", authors: ["prakhar"],
         line: "Manage your OPNsense firewall, check traffic and find DHCP leases from iPhone or iPad.",
         meta: ["iOS", "iPadOS", "MIT"], pal: ["#0A141F", "#F4F7FC", "#FF9344", "#85B8FF"], mini: "opngate" },
       { key: "avifors", title: "Avifors", page: "/avifors/", code: "https://github.com/Team-AER/avifors", authors: ["prakhar"],

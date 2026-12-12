@@ -103,3 +103,20 @@ test('opngate links to its privacy, support, and first-party tour assets', async
     assert.ok(files.includes(asset), asset);
   }
 });
+
+test('OPNGate previews use the release name and ship all five themes', async () => {
+  for (const page of ['index.html', 'privacy/index.html', 'support/index.html']) {
+    const html = await read('opngate/' + page);
+    assert.match(html, /<title>[^<]*OPNGate/);
+    assert.doesNotMatch(html, /href="[^"]*\/OPNGate\//);
+  }
+  const html = await read('opngate/index.html');
+  const shots = [...html.matchAll(/data-shot="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(shots.filter(id => id.startsWith('theme-')), [
+    'theme-copper', 'theme-cobalt', 'theme-violet', 'theme-graphite', 'theme-black',
+  ]);
+  const assets = await readdir(new URL('opngate/assets/', dist));
+  for (const shot of shots) assert.ok(assets.includes(shot + '.webp'), shot);
+  assert.match(html, /data-shot="theme-black" aria-controls="palette-shot" aria-pressed="true"/);
+  assert.match(html, /src="assets\/theme-black\.webp" id="palette-shot"/);
+});
