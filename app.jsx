@@ -80,6 +80,9 @@ const PROJECT_GROUPS = [
       { key: "erised", title: "Erised", page: "/erised/", private: true, authors: ["prakhar"],
         line: "An illustrated, AI-led adventure for phones and desktops. Tell the mirror what you want.",
         meta: ["Solo or party of four", "Self-hosted"], pal: ["#111D2D", "#DCE6ED", "#C9B78A", "#17283A"], mini: "erised", dark: true },
+      { key: "mewmodoro", title: "Mewmodoro", page: "/mewmodoro/", private: true, authors: ["nidhi"],
+        line: "A Pomodoro timer for your menu bar. Raise a kitten while you focus and play together on breaks.",
+        meta: ["macOS", "Offline"], pal: ["#FFDED7", "#372735", "#AD3454", "#FFB664"], mini: "mewmodoro" },
       { key: "cantis", title: "Cantis", page: "/cantis/", code: "https://github.com/Team-AER/Cantis", authors: ["prakhar"],
         line: "AI music generation as a native macOS app. ACE-Step on Apple Silicon, no Python, no cloud.",
         meta: ["macOS", "On-device", "MIT"], pal: ["#08080A", "#FFFFFF", "#1F5CFF", "#FF5B9C"], mini: "cantis", dark: true },
@@ -467,6 +470,11 @@ function Mini({ kind }) {
         <div className="m-arch"><span /></div>
         <div className="m-prose">{bars(3, [2])}</div>
         <div className="m-choices"><b /><b /><b /></div>
+      </div>);
+    case "mewmodoro": return (
+      <div className="mini mini--mewmodoro">
+        <img loading="lazy" src="/mewmodoro/art/cat-0-1.webp" width="84" height="84" alt="" />
+        <strong>25:00</strong>
       </div>);
     case "cantis": return (
       <div className="mini mini--cantis">
