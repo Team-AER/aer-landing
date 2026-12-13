@@ -1,28 +1,111 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focus with a kitten · Mewmodoro</title>
-<meta name="description" content="Mewmodoro for Mac. A menu bar Pomodoro timer with a kitten that grows as you focus.">
-<link rel="canonical" href="https://aer.app/mewmodoro/">
-<link rel="icon" href="/mewmodoro/icon.png">
-<link rel="stylesheet" href="/mewmodoro/style.css?v=20261214">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mewmodoro for Mac · Focus with a kitten</title>
+  <meta name="description" content="Try Mewmodoro, a menu bar Pomodoro timer for Mac. Your kitten naps while you work, wakes up for breaks, and grows with every focus session.">
+  <meta name="theme-color" content="#fff9ef">
+  <link rel="canonical" href="https://aer.app/mewmodoro/">
+  <meta property="og:title" content="Mewmodoro · Focus with a kitten">
+  <meta property="og:description" content="Meet Mochi and try a 25-minute focus session in 25 seconds. A Pomodoro timer for your Mac menu bar.">
+  <meta property="og:url" content="https://aer.app/mewmodoro/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://aer.app/mewmodoro/art/share.jpg">
+  <meta property="og:image:alt" content="Mochi, a ginger tabby with a tiny bell, beside the words Focus with a kitten.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="art/nunito.woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v=1">
+  <script type="module" src="home.js?v=1"></script>
 </head>
 <body>
-<header><a class="brand" href="/mewmodoro/"><img src="/mewmodoro/icon.png" alt="" width="46" height="46">Mewmodoro</a>
-<nav aria-label="Product"><a href="/mewmodoro/support/">Support</a><a href="/mewmodoro/privacy/">Privacy</a></nav></header>
+<header class="wrap">
+  <a class="brand" href="./"><img src="icon.png" width="52" height="52" alt="">Mewmodoro</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#kitten">Meet Mochi</a><a href="#faq">FAQ</a><a class="outline" href="support/">Support</a></nav>
+</header>
 <main>
-<section class="hero">
-<div><p class="meta">Pomodoro timer for macOS 15 and later</p>
-<h1>Focus with<br>a kitten.</h1>
-<p>Start a timer from your menu bar. Your kitten settles down while you work and wakes up to play when it’s time for a break.</p>
-<p>Choose a coat, give your kitten a name and earn toys as you focus. Everything stays on your Mac.</p>
-<a class="button" href="/mewmodoro/support/">Get support</a>
-</div>
-<img class="timer" src="/mewmodoro/focus.png" width="340" height="460" alt="Mochi the kitten above a running focus timer with 24 minutes and 48 seconds remaining">
-</section>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="intro">
+      <p class="tag">Pomodoro for Mac</p>
+      <h1 id="title">Focus with<br><em>a kitten.</em></h1>
+      <p class="lead">Meet Mochi, a tiny companion in your menu bar. Start a timer and Mochi curls up for a nap. When you take a break, it’s playtime.</p>
+      <div class="actions">
+        <a class="solid" href="art/film.mp4" id="watch"><span aria-hidden="true">▶</span> Watch the film <small>25s</small></a>
+        <a href="#kitten">Pick a kitten <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="price">Coming to the Mac App Store <b>·</b> US$2</p>
+    </div>
+    <div id="demo" class="demo" data-phase="ready" role="group" aria-label="Interactive timer demo at 60 times normal speed">
+      <div class="room">
+        <button id="pet" aria-label="Pet Mochi"><img src="art/cat-0-1.webp" alt="" width="420" height="420"></button>
+        <span id="love" aria-hidden="true">♥</span>
+        <button id="sound" aria-label="Chime" aria-pressed="false" title="Turn chime on">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="panel">
+        <div class="clock"><span id="time" role="timer">25:00</span><span id="phase" role="status">Focus</span></div>
+        <button class="solid" id="start">Start focus</button>
+      </div>
+      <div class="below"><span>60× demo</span><span class="dots" aria-label="0 of 4 sessions complete" role="img"><i></i><i></i><i></i><i></i></span><button id="reset">↺ Reset</button></div>
+      <noscript>Enable JavaScript to try the timer and kitten picker.</noscript>
+    </div>
+  </section>
+  <section class="tour" id="how">
+    <div class="wrap">
+      <p class="tag">Inside the Mac app</p>
+      <h2>One little ritual at a time.</h2>
+      <div class="steps">
+        <article><img loading="lazy" src="art/popover-2-focus-light.webp" width="680" height="920" alt="Mewmodoro’s light menu bar panel with a running focus timer">
+          <h3>Settle in.</h3><p>Pick a task and start with 25 minutes. Close the panel and keep working. The timer stays in your menu bar.</p></article>
+        <article><img loading="lazy" src="art/popover-8-week10-break-dark.webp" width="680" height="920" alt="A cat playing during a five-minute break in dark mode">
+          <h3>Stretch your paws.</h3><p>Roll a ball of yarn or step away for five minutes. Every fourth session earns you a longer, 15-minute break.</p></article>
+        <article><img loading="lazy" src="art/stats-light.webp" width="680" height="920" alt="Focus totals, streak, saved cat naps and calendar in the stats panel">
+          <h3>Keep showing up.</h3><p>Watch your calendar fill up. Mark days off in advance and save up cat naps to cover the occasional missed day.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="picker wrap" id="kitten">
+    <div class="portrait">
+      <div class="stage"><img id="look" src="art/cat-0-0.webp" width="840" height="840" loading="lazy" alt="Ginger tabby, tiny kitten"></div>
+      <p id="age" aria-live="polite">Level 1 · Tiny kitten</p>
+      <div class="stages" aria-label="Growth stage" role="group">
+        <button aria-pressed="true">1</button><button aria-pressed="false">6</button><button aria-pressed="false">12</button><button aria-pressed="false">21</button>
+      </div>
+    </div>
+    <div>
+      <p class="tag">Meet your kitten</p>
+      <h2>Little paws,<br>big milestones.</h2>
+      <p>Try a coat and tap a level to see your kitten grow. In the app, pick a name, mix eye colors and choose a tail and fur length.</p>
+      <div class="coats" aria-label="Choose a coat" role="group">
+        <button aria-pressed="true">Ginger</button><button aria-pressed="false">Tuxedo</button><button aria-pressed="false">Calico</button><button aria-pressed="false">Silver</button>
+      </div>
+      <p class="unlock" role="status">You start with a ball of yarn and a cushion.</p>
+    </div>
+  </section>
+  <section class="faq wrap" id="faq">
+    <div><p class="tag">Good to know</p><h2>Curious?</h2><p><a href="support/">Visit support ↗</a></p></div>
+    <div>
+      <details><summary>When can I get Mewmodoro?</summary><p>Mewmodoro is coming to the Mac App Store for macOS 15 or later. It’s a one-time purchase of $2 in the US. Prices vary by region. All toys, outfits and room decorations are earned by focusing.</p></details>
+      <details><summary>Can I choose my own rhythm?</summary><p>Yes. Set focus sessions from 5 to 120 minutes, short breaks from 1 to 30 minutes and long breaks from 5 to 60 minutes. The demo above shows the default cycle at 60× speed.</p></details>
+      <details><summary>What if I miss a day?</summary><p>Every seven kept days earns a cat nap. Save up to two to protect your streak automatically. Even if your streak ends, your kitten keeps its level and everything you’ve unlocked.</p></details>
+      <details><summary>Can I play with my kitten?</summary><p>Try petting Mochi in the demo. In the app you can also bring out toys, dress your kitten and meet new friends. You can turn break-time zoomies down or off in Settings.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. The app keeps your kitten, settings and sessions on your Mac. There’s no account, tracking or cloud sync. <a href="privacy/">Read the privacy policy.</a></p></details>
+    </div>
+  </section>
 </main>
-<footer><a href="/">Team AER</a><span>© 2026 Nidhi Bharani</span></footer>
+<footer class="wrap">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="42" height="42">Mewmodoro</a>
+  <nav aria-label="More"><a href="/">Team AER</a><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="press.zip" download>Press kit ↓</a></nav>
+  <small>© 2026 Nidhi Bharani</small>
+</footer>
+<dialog aria-label="Mewmodoro product film">
+  <button id="close">Close ×</button>
+  <video playsinline controls preload="none" poster="art/share.jpg" aria-label="25-second demonstration" aria-describedby="transcript" src="art/film.mp4"></video>
+  <details><summary>Film transcript</summary><p id="transcript">Gentle music plays. Start a focus session. Let Mochi settle in. The clock jumps ahead to the last four seconds. A chime sounds and Mochi reaches level 11. Time for a break. Play for a few minutes. See today’s progress. The stats show four sessions and a 14-day streak. Mewmodoro, a focus timer for Mac.</p></details>
+</dialog>
 </body>
 </html>

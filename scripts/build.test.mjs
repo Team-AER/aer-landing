@@ -120,3 +120,23 @@ test('OPNGate previews use the release name and ship all five themes', async () 
   assert.match(html, /data-shot="theme-black" aria-controls="palette-shot" aria-pressed="true"/);
   assert.match(html, /src="assets\/theme-black\.webp" id="palette-shot"/);
 });
+
+test('Mewmodoro ships the complete timer, coat picker, film and press kit', async () => {
+  assert.match(await read('aer.app.html'), /href="\/mewmodoro\/"/);
+  const html = await read('mewmodoro/index.html');
+  assert.match(html, /<video [^>]*preload="none"/);
+  assert.match(html, /href="press.zip" download/);
+  for (const path of ['support/', 'privacy/']) {
+    assert.ok(html.includes('href="' + path + '"'));
+    await read('mewmodoro/' + path + 'index.html');
+  }
+  const files = await readdir(new URL('mewmodoro/', dist), { recursive: true });
+  for (const [, path] of html.matchAll(/(?:src|href|poster)="((?:art\/[^"]+|home\.[a-z]+|press\.zip|icon\.png))(?:\?[^"]*)?"/g)) {
+    assert.ok(files.includes(path), path);
+  }
+  for (let i = 0; i < 4; i++) {
+    assert.ok(files.includes('art/' + i + '.webp'));
+    for (let j = 0; j < 4; j++) assert.ok(files.includes('art/cat-' + i + '-' + j + '.webp'));
+  }
+  for (const file of ['art/chime.wav', 'art/room.svg', 'art/paw.svg']) assert.ok(files.includes(file));
+});

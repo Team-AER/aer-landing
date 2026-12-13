@@ -399,3 +399,7 @@
 .motion-control button:disabled { cursor:default; }
 html.motion-paused .marquee__track { animation-play-state:paused!important; }
 html.motion-paused .float-sticker, html.motion-paused .avatar-blob, html.motion-paused .hero__live { animation:none!important; }
+
+.mini--mewmodoro { place-items: center; grid-template-rows: 1fr auto; gap: 0; padding: .2em 0 .6em; }
+.mini--mewmodoro img { width: 8.4em; height: 8.4em; }
+.mini--mewmodoro strong { font-size: 2.2em; line-height: 1; letter-spacing: -.04em; }
