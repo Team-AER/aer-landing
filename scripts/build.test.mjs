@@ -140,3 +140,17 @@ test('Mewmodoro ships the complete timer, coat picker, film and press kit', asyn
   }
   for (const file of ['art/chime.wav', 'art/room.svg', 'art/paw.svg']) assert.ok(files.includes(file));
 });
+
+test('Mewmodoro iPhone tour and optional sync information ship together', async () => {
+  const page = await read('mewmodoro/index.html');
+  const files = await readdir(new URL('mewmodoro/art/', dist));
+  assert.match(page, /id="phone-film".*src="art\/iphone.mp4"/);
+  for (const [, scene] of page.matchAll(/data-scene="(\w+)"/g)) {
+    assert.ok(files.includes('phone-' + scene + '.webp'), scene);
+  }
+  for (const path of ['', 'privacy/', 'support/']) {
+    const content = await read('mewmodoro/' + path + 'index.html');
+    assert.match(content, /iCloud/);
+    assert.doesNotMatch(content, /No network connections of any kind|Everything the app knows stays on your Mac/);
+  }
+});

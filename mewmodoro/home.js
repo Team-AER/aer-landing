@@ -127,12 +127,53 @@ picker('.stages', index => { stage = index; });
 picker('.coats', index => { coat = index; });
 
 const dialog = $('dialog');
-const film = $('video');
+const film = $('dialog video');
 $('#watch').onclick = event => {
   if (!dialog.showModal) return;
   event.preventDefault();
+  phoneFilm.pause();
   dialog.showModal();
   film.play().catch(() => {});
 };
 $('#close').onclick = () => dialog.close();
 dialog.onclose = () => film.pause();
+
+const phoneFilm = $('#phone-film');
+const still = $('#phone-still');
+const sceneButtons = document.querySelectorAll('.phone-scenes button');
+const captions = {
+  Nap: ['Mochi curls up for a nap while you work.', 'Mochi asleep with 24 minutes and 50 seconds left to focus'],
+  Play1: ['Flick a ball of yarn and see where Mochi follows it.', 'Mochi chasing a ball during a five-minute break'],
+  Fish: ['Catch blue fish for one point and gold fish for three.', 'A gold fish in the pond with eight points on the board'],
+  Today: ['Check your focus minutes, streak and best catch.', 'Today shows 75 minutes of focus and three of four sessions complete']
+};
+function showPhone(block = "center") {
+  const rect = still.parentElement.getBoundingClientRect();
+  if (rect.top < 0 || rect.bottom > innerHeight) {
+    still.parentElement.scrollIntoView({ block, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+  }
+}
+for (const button of sceneButtons) {
+  button.addEventListener('click', () => {
+    const scene = button.dataset.scene;
+    phoneFilm.pause();
+    phoneFilm.hidden = true;
+    still.hidden = false;
+    still.src = 'art/phone-' + scene + '.webp';
+    still.alt = captions[scene][1];
+    $('.scene-note').textContent = captions[scene][0];
+    for (const other of sceneButtons) other.setAttribute('aria-pressed', other === button);
+    showPhone("nearest");
+  });
+}
+function playPhone(event) {
+  event.preventDefault();
+  still.hidden = true;
+  phoneFilm.hidden = false;
+  for (const button of sceneButtons) button.setAttribute('aria-pressed', 'false');
+  $('.scene-note').textContent = 'From the first countdown to a new high score.';
+  phoneFilm.play().catch(() => phoneFilm.focus());
+  showPhone();
+}
+$('#phone-watch').onclick = playPhone;
+$('#play-phone').onclick = playPhone;
