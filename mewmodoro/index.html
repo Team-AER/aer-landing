@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mewmodoro for Mac · Focus with a kitten</title>
-  <meta name="description" content="Try Mewmodoro, a menu bar Pomodoro timer for Mac. Your kitten naps while you work, wakes up for breaks, and grows with every focus session.">
+  <title>Mewmodoro for iPhone &amp; Mac · Focus with a kitten</title>
+  <meta name="description" content="Try Mewmodoro, a Pomodoro timer for iPhone and Mac. Your kitten naps while you work, wakes up for breaks, and grows with every focus session.">
   <meta name="theme-color" content="#fff9ef">
   <link rel="canonical" href="https://aer.app/mewmodoro/">
   <meta property="og:title" content="Mewmodoro · Focus with a kitten">
-  <meta property="og:description" content="Meet Mochi and try a 25-minute focus session in 25 seconds. A Pomodoro timer for your Mac menu bar.">
+  <meta property="og:description" content="Meet Mochi and try a 25-minute focus session in 25 seconds. A Pomodoro timer for iPhone and Mac.">
   <meta property="og:url" content="https://aer.app/mewmodoro/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://aer.app/mewmodoro/art/share.jpg">
@@ -16,25 +16,25 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.png">
   <link rel="preload" as="font" type="font/woff2" href="art/nunito.woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=1">
-  <script type="module" src="home.js?v=1"></script>
+  <link rel="stylesheet" href="home.css?v=20261214b">
+  <script type="module" src="home.js?v=20261214b"></script>
 </head>
 <body>
 <header class="wrap">
   <a class="brand" href="./"><img src="icon.png" width="52" height="52" alt="">Mewmodoro</a>
-  <nav aria-label="Main"><a href="#how">How it works</a><a href="#kitten">Meet Mochi</a><a href="#faq">FAQ</a><a class="outline" href="support/">Support</a></nav>
+  <nav aria-label="Main"><a href="#iphone">iPhone</a><a href="#how">Mac</a><a href="#kitten">Meet Mochi</a><a href="#faq">FAQ</a><a class="outline" href="support/">Support</a></nav>
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="title">
     <div class="intro">
-      <p class="tag">Pomodoro for Mac</p>
+      <p class="tag">Pomodoro for iPhone &amp; Mac</p>
       <h1 id="title">Focus with<br><em>a kitten.</em></h1>
-      <p class="lead">Meet Mochi, a tiny companion in your menu bar. Start a timer and Mochi curls up for a nap. When you take a break, it’s playtime.</p>
+      <p class="lead">Meet Mochi, your new study buddy. Start a timer and Mochi curls up for a nap. When you take a break, it’s playtime.</p>
       <div class="actions">
-        <a class="solid" href="art/film.mp4" id="watch"><span aria-hidden="true">▶</span> Watch the film <small>25s</small></a>
-        <a href="#kitten">Pick a kitten <span aria-hidden="true">↓</span></a>
+        <a href="#iphone" class="solid" id="phone-watch"><span aria-hidden="true">▶</span> iPhone film <small>24s</small></a>
+        <a href="art/film.mp4" id="watch"><span aria-hidden="true">▶</span> Mac film <small>25s</small></a>
       </div>
-      <p class="price">Coming to the Mac App Store <b>·</b> US$2</p>
+      <p class="price">Coming to the App Store <b>·</b> US$2 · Pay once</p>
     </div>
     <div id="demo" class="demo" data-phase="ready" role="group" aria-label="Interactive timer demo at 60 times normal speed">
       <div class="room">
@@ -52,6 +52,28 @@
       </div>
       <div class="below"><span>60× demo</span><span class="dots" aria-label="0 of 4 sessions complete" role="img"><i></i><i></i><i></i><i></i></span><button id="reset">↺ Reset</button></div>
       <noscript>Enable JavaScript to try the timer and kitten picker.</noscript>
+    </div>
+  </section>
+  <section class="phone-tour" id="iphone" aria-labelledby="phone-title">
+    <div class="wrap">
+      <div class="phone-copy">
+        <p class="tag">Inside the iPhone app</p>
+        <h2 id="phone-title">A kitten in<br>your pocket.</h2>
+        <p>Start a focus session, then put your phone down. A Live Activity keeps the countdown on your Lock Screen. Add a widget to see Mochi and your daily goal at a glance.</p>
+        <div class="phone-scenes" role="group" aria-label="Explore iPhone screens">
+          <button aria-pressed="true" data-scene="Nap">Focus</button>
+          <button aria-pressed="false" data-scene="Play1">Play</button>
+          <button aria-pressed="false" data-scene="Fish">Fish pond</button>
+          <button aria-pressed="false" data-scene="Today">Today</button>
+        </div>
+        <p class="scene-note" role="status">Mochi curls up for a nap while you work.</p>
+        <button class="solid" id="play-phone"><span aria-hidden="true">▶</span> Watch the iPhone tour <small>24s</small></button>
+        <details><summary>iPhone film transcript</summary><p>A gentle melody plays. The timer starts at 25 minutes. Mochi settles down. Later in the session, a chime marks the end of focus. A five-minute break begins with a ball of yarn. Fish pop as you catch them. Today shows 75 minutes of focus and a fish score of eight.</p></details>
+      </div>
+      <div class="handset">
+        <img id="phone-still" src="art/phone-Nap.webp" width="660" height="1434" loading="lazy" alt="Mochi asleep with 24 minutes and 50 seconds left to focus">
+        <video hidden playsinline controls preload="none" id="phone-film" aria-label="Mewmodoro on iPhone" poster="art/phone-Nap.webp" src="art/iphone.mp4"></video>
+      </div>
     </div>
   </section>
   <section class="tour" id="how">
@@ -89,11 +111,12 @@
   <section class="faq wrap" id="faq">
     <div><p class="tag">Good to know</p><h2>Curious?</h2><p><a href="support/">Visit support ↗</a></p></div>
     <div>
-      <details><summary>When can I get Mewmodoro?</summary><p>Mewmodoro is coming to the Mac App Store for macOS 15 or later. It’s a one-time purchase of $2 in the US. Prices vary by region. All toys, outfits and room decorations are earned by focusing.</p></details>
+      <details><summary>When can I get Mewmodoro?</summary><p>Mewmodoro is coming to the App Store for iPhone with iOS 18 or later and Mac with macOS 15 or later. It’s a one-time purchase of $2 in the US. Prices vary by region. All toys, outfits and room decorations are earned by focusing.</p></details>
       <details><summary>Can I choose my own rhythm?</summary><p>Yes. Set focus sessions from 5 to 120 minutes, short breaks from 1 to 30 minutes and long breaks from 5 to 60 minutes. The demo above shows the default cycle at 60× speed.</p></details>
       <details><summary>What if I miss a day?</summary><p>Every seven kept days earns a cat nap. Save up to two to protect your streak automatically. Even if your streak ends, your kitten keeps its level and everything you’ve unlocked.</p></details>
-      <details><summary>Can I play with my kitten?</summary><p>Try petting Mochi in the demo. In the app you can also bring out toys, dress your kitten and meet new friends. You can turn break-time zoomies down or off in Settings.</p></details>
-      <details><summary>Does it work offline?</summary><p>Yes. The app keeps your kitten, settings and sessions on your Mac. There’s no account, tracking or cloud sync. <a href="privacy/">Read the privacy policy.</a></p></details>
+      <details><summary>Can I play with my kitten?</summary><p>Try petting Mochi in the demo. In the app you can also bring out toys, dress your kitten and meet new friends. On Mac you can turn break-time zoomies down or off in Settings.</p></details>
+      <details><summary>Can I raise the same kitten on iPhone and Mac?</summary><p>Yes, with Mewmodoro 1.1 or later on both devices. Turn on iCloud sync where your kitten lives first, then choose sync on the other device before adopting. Your kitten, completed sessions, unlocks and best fish score travel together. Each device runs its own timer. <a href="support/">See the sync guide.</a></p></details>
+      <details><summary>Does it work offline?</summary><p>Yes. Your progress stays on your device by default. There are no ads, trackers or Mewmodoro accounts. <a href="privacy/">Read the privacy policy.</a></p></details>
     </div>
   </section>
 </main>
