@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; --ink: #352534; --paper: #fffaf7; --muted: #745b69; --berry: #a02e51; --line: #ead9d8; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #ffeff0; --paper: #241e29; --muted: #d6bccb; --berry: #ffabc4; --line: #574653; }
+}
+* { box-sizing: border-box; }
+body { margin: auto; max-width: 1100px; padding: 0 5%; font: 18px/1.55 ui-rounded, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+header, nav, footer, .brand, .hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+header, footer { padding: 24px 0; font-size: 16px; }
+header { border-bottom: 1px solid var(--line); }
+.brand { font-size: 20px; font-weight: 750; color: inherit; gap: 8px; text-decoration: none; }
+a, summary { color: var(--berry); text-underline-offset: .2em; }
+nav a { font-weight: 600; text-decoration: none; }
+a:hover, summary:hover { text-decoration: underline; }
+main { padding: clamp(36px,6vw,86px) 0; }
+main:not(:has(.hero)) { max-width: 700px; margin: auto; }
+h1, h2 { text-wrap: balance; letter-spacing: -.035em; line-height: 1.09; }
+h1 { font-size: clamp(36px,5.2vw,60px); margin: 0 0 16px; }
+h2 { font-size: 26px; margin: 36px 0 10px; }
+p { margin: 0 0 18px; }
+.meta, footer { color: var(--muted); font-size: 16px; }
+.hero div { max-width: 460px; }
+.hero h1 { font-size: clamp(54px,7vw,86px); }
+.timer { width: min(39%,340px); height: auto; border-radius: 22px; box-shadow: 0 20px 68px #81253d30, 0 2px 6px #45202d12; }
+.button { display: inline-block; padding: 12px 22px; margin-top: 8px; background: var(--ink); color: var(--paper); border-radius: 18px; text-decoration: none; font-weight: 600; }
+details, footer { border-top: 1px solid var(--line); }
+summary { padding: 18px 0; cursor: pointer; font-weight: 650; }
+@media (max-width: 700px) {
+  .hero { flex-direction: column; align-items: start; gap: 44px; }
+  .timer { width: min(100%,340px); align-self: center; }
+  header, nav, footer { gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .brand { font-size: 17px; gap: 4px; }
+  .brand img { width: 36px; height: 36px; }
+}

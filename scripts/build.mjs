@@ -13,7 +13,7 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(new URL('build/', dist), { recursive: true });
 
 // Explicit allowlist: source code, build dependencies and development files never ship.
-for (const path of ['404.html', 'favicon.ico', 'assets', 'shared', 'styles', 'accio', 'athena', 'avifors', 'cantis', 'erised', 'hedwig', 'muffliato', 'omniocular', 'opngate', 'pensieve', 'polyjuicevoice', 'promptmask', 'quill', 'subtly']) {
+for (const path of ['404.html', 'favicon.ico', 'assets', 'shared', 'styles', 'accio', 'athena', 'avifors', 'cantis', 'erised', 'hedwig', 'mewmodoro', 'muffliato', 'omniocular', 'opngate', 'pensieve', 'polyjuicevoice', 'promptmask', 'quill', 'subtly']) {
   await cp(new URL(path, root), new URL(path, dist), {
     recursive: true,
     filter: source => !/\.(jsx|map)$/.test(source) && !/(?:^|\/)(?:output|docs|node_modules|\.playwright-cli|\.DS_Store)(?:\/|$)/.test(source)

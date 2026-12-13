@@ -25,6 +25,7 @@ Other app pages use HTML, CSS and vanilla JavaScript.
 | Page | Project purpose |
 | --- | --- |
 | `/` | Team introduction and project catalogue |
+| `/mewmodoro/` | Mac menu bar focus timer, [support](mewmodoro/support/) and [privacy](mewmodoro/privacy/) |
 | `/pensieve/` | Feed reader, personalized daily paper and reading memory |
 | `/opngate/` | Native OPNsense client, [privacy](opngate/privacy/) and [support](opngate/support/) |
 | `/hedwig/` | Unified self-hosted webmail; built on MailFlow |
