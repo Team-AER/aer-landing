@@ -92,6 +92,7 @@ function TopNav({ accent }) {
             { label: 'Features', href: '#models' },
             { label: 'Studio', href: '#studio' },
             { label: 'Specs', href: '#specs' },
+            { label: 'Whitepaper', href: '/cantis/whitepaper/' },
             { label: 'Changelog', href: `${REPO}/releases` },
           ].map(({ label, href }) => (
             <a key={label} className="c-navlink" href={href}>{label}</a>
@@ -277,10 +278,11 @@ function FeatureGrid({ accent }) {
         <div className="c-row c-fg-r3">
           <Reveal className="c-sep c-pad">
             <Mono>FIG_06</Mono>
-            <h3 className="c-fg-h3-lg">Three model variants. Pick your trade-off.</h3>
+            <h3 className="c-fg-h3-lg">Which model fits your song?</h3>
             <p className="c-body" style={{ margin: '20px 0 32px', maxWidth: 480 }}>
-              The app downloads three DiT variants from Hugging Face. Swap them per render:
-              Turbo for fast iteration, SFT and Base for the full 60-step pass.
+              Hear the same four prompts rendered with Flash, Fast XL and the three
+              ACE-Step variants below. Our Mac whitepaper compares production quality
+              and how closely the vocals follow the lyrics.
             </p>
             <div className="c-variants">
               {[
@@ -293,6 +295,9 @@ function FeatureGrid({ accent }) {
                 </Reveal>
               ))}
             </div>
+            <a className="c-link c-link--under" style={{ marginTop: 20 }} href="/cantis/whitepaper/">
+              Read the whitepaper <Arrow />
+            </a>
           </Reveal>
           <Reveal i={1} className="c-pad">
             <Mono>FIG_07</Mono>
@@ -746,7 +751,7 @@ function Cta() {
 function Footer() {
   const cols = [
     ['Product', [['Mac App Store', APP_STORE], ['Releases', `${REPO}/releases`], ['Source code', REPO]]],
-    ['Docs', [['Architecture', `${REPO}/blob/main/docs/ARCHITECTURE.md`], ['Development', `${REPO}/blob/main/docs/DEVELOPMENT.md`], ['Issues', `${REPO}/issues`]]],
+    ['Docs', [['Model whitepaper', '/cantis/whitepaper/'], ['Architecture', `${REPO}/blob/main/docs/ARCHITECTURE.md`], ['Development', `${REPO}/blob/main/docs/DEVELOPMENT.md`], ['Issues', `${REPO}/issues`]]],
     ['Team AER', [['aer.app', '/'], ['All apps', '/#projects'], ['hello@aer.app', 'mailto:hello@aer.app']]],
     ['Other apps', [['PolyJuiceVoice', '/polyjuicevoice/'], ['Subtly', '/subtly/'], ['Erised', '/erised/']]],
   ];

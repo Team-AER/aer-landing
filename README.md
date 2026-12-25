@@ -32,7 +32,7 @@ Other app pages use HTML, CSS and vanilla JavaScript.
 | `/quill/` | Meeting transcription, speaker separation, slides and grounded notes |
 | `/accio/` | Research across documents and the web with cited reports |
 | `/erised/` | Illustrated solo and cooperative adventures |
-| `/cantis/` | On-device music generation on Apple Silicon |
+| `/cantis/` | On-device music generation on Apple Silicon and the [Mac model whitepaper](cantis/whitepaper/) |
 | `/polyjuicevoice/` | On-device speech generation, voice design and cloning |
 | `/subtly/` | Desktop subtitles generated with Whisper |
 | `/avifors/` | Demand-loaded GPU inference workers with bounded leases |
