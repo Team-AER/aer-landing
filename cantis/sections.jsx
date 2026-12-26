@@ -298,6 +298,9 @@ function FeatureGrid({ accent }) {
             <a className="c-link c-link--under" style={{ marginTop: 20 }} href="/cantis/whitepaper/">
               Read the whitepaper <Arrow />
             </a>
+            <a className="c-link c-link--under" style={{ display: 'flex', width: 'fit-content', marginTop: 14 }} href="/cantis/whitepaper/treble/">
+              Hear the treble restoration study <Arrow />
+            </a>
           </Reveal>
           <Reveal i={1} className="c-pad">
             <Mono>FIG_07</Mono>

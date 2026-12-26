@@ -188,3 +188,36 @@ test('Cantis whitepaper ships four matched prompts per model and reports the CSV
     assert.ok(table.includes('>' + model + '</th><td>' + mean(0, 1) + '</td><td>' + mean(2, 3) + '</td><td>' + words + '/43</td>'), model);
   }
 });
+
+test('treble study links three aligned versions of each take and reports the published data', async () => {
+  const root = 'cantis/whitepaper/treble/';
+  assert.ok((await read('cantis/index.html')).includes('href="/' + root + '"'));
+  assert.ok((await read('cantis/whitepaper/index.html')).includes('href="treble/"'));
+  const study = await read(root + 'index.html');
+  const spectra = JSON.parse(await read(root + 'spectra.json'));
+  const takes = [...study.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(takes).size, 3);
+  for (const take of takes) {
+    assert.equal(spectra[take].length, 3);
+    for (const bands of spectra[take]) {
+      assert.equal(bands.length, 200);
+      assert.ok(bands.every(Number.isFinite));
+    }
+    for (const name of [take + '-cut', take + '-restored', '../audio/' + take]) {
+      const file = await readFile(new URL(root + name + '.flac', dist));
+      assert.equal(file.toString('ascii', 0, 4), 'fLaC');
+      const info = file.readBigUInt64BE(18);
+      assert.equal(info >> 44n, 48000n);
+      assert.equal((info >> 41n) & 7n, 1n);
+      assert.equal(info & 0xfffffffffn, 720000n);
+    }
+  }
+  const rows = (await read(root + 'results.csv')).trim().split('\n').map(line => line.split(','));
+  const summary = rows.filter(([set]) => set === 'test' || set === 'cantis');
+  assert.equal(summary.length, 4);
+  for (const [set, hz, n, filtered, prior, current, , , , wins] of summary) {
+    const label = (set === 'test' ? 'Music' : 'Cantis') + ' · ' + Number(hz) / 1000 + ' kHz';
+    const scores = [filtered, prior, current].map(score => Number(score).toFixed(3));
+    assert.ok(study.includes('>' + label + '</th><td>' + scores.join('</td><td>') + '</td><td>' + wins + '/' + n + '</td>'), label);
+  }
+});
