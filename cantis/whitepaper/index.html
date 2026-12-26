@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five models, four prompts | Cantis Mac whitepaper</title>
+  <meta name="description" content="Hear 20 takes from five Cantis models on Apple silicon. Compare instrumental production quality, vocal mixes and how closely the songs follow the lyrics.">
+  <link rel="canonical" href="https://aer.app/cantis/whitepaper/">
+  <meta property="og:title" content="Five models, four prompts | Cantis Mac whitepaper">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aer.app/cantis/whitepaper/">
+  <meta name="theme-color" content="#08080a">
+  <link rel="icon" href="/cantis/assets/app-icon.png">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="paper.css?v=20261226">
+  <script defer src="paper.js?v=20261226"></script>
+</head>
+<body>
+<a class="skip-link" href="#paper">Skip to the whitepaper</a>
+<div class="aer-strip">
+  <div class="wrap">
+    <a href="/"><img class="aer-strip__mark" src="/assets/brand/icon-192-20261010.png" width="28" height="28" alt="">Team AER</a>
+    <nav class="aer-strip__links" aria-label="Team AER">
+      <a href="/#projects">All apps</a>
+      <a href="https://github.com/Team-AER">GitHub</a>
+    </nav>
+  </div>
+</div>
+<header>
+  <nav class="wrap" aria-label="Whitepaper">
+    <a class="brand" href="/cantis/">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="21" height="21" rx="4" stroke="currentColor"/>
+        <path d="M5 14H8L10 6L12 16L14 10H17" stroke="#6b95ff" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>Cantis
+    </a>
+    <a href="#results">Results</a>
+    <a href="#listen">Listen</a>
+    <a href="#method">Method</a>
+    <button hidden type="button" id="print">Print / Save PDF</button>
+  </nav>
+</header>
+<main id="paper" class="wrap">
+  <article>
+    <div class="intro">
+      <div>
+        <p class="meta">Cantis for Mac <span>/</span> Whitepaper</p>
+        <h1>Five models,<br><em>four prompts.</em></h1>
+        <p class="abstract">Flash earned the highest production scores on both instrumentals. Only Exploratory matched all 43 words in both transcription checks.</p>
+        <p class="byline">Team AER &nbsp; · &nbsp; <time datetime="2026-12-26">26 December 2026</time></p>
+        <a class="download" href="treble/">Next study · Can you hear the missing treble? →</a>
+      </div>
+      <figure>
+        <figcaption>Piano jazz <span>15 seconds</span></figcaption>
+        <div class="waves">
+          <div aria-hidden="true"><span>Flash</span><span>Fast XL</span><span>Fast</span><span>Detailed</span><span>Exploratory</span></div>
+          <img src="jazz.svg" width="480" height="300" alt="Audio levels over time for Flash, Fast XL, Fast, Detailed and Exploratory, from top to bottom.">
+        </div>
+        <a href="#jazz">Listen to the five takes ↓</a>
+      </figure>
+    </div>
+
+    <section id="results" class="chapter">
+      <div>
+        <h2>Results</h2>
+        <p>We rendered 20 clips in Cantis 1.4.0 on an M4 Pro Mac. Each model got the same four prompts, with one 15-second take per prompt.</p>
+        <a class="download" href="results.csv" download>Download results (CSV)</a>
+      </div>
+      <div>
+        <table>
+          <caption class="sr-only">Mean production quality by prompt type and words matched across both songs</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Instrumentals</th><th scope="col">Vocal mixes</th><th scope="col">Words matched</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Flash</th><td><strong>8.22</strong></td><td><strong>8.33</strong></td><td>6/43</td></tr>
+            <tr><th scope="row">Fast XL</th><td>7.99</td><td>8.25</td><td>25–33/43</td></tr>
+            <tr><th scope="row">Fast</th><td>7.93</td><td>8.26</td><td>14–16/43</td></tr>
+            <tr><th scope="row">Detailed</th><td>7.78</td><td>8.02</td><td>31/43</td></tr>
+            <tr><th scope="row">Exploratory</th><td>7.16</td><td>8.09</td><td><strong>43/43</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Higher scores indicate better estimated production quality (PQ) for the whole mix. A range shows where the two speech recognition models disagreed.</p>
+        <h3>What the scores miss</h3>
+        <p>Flash scored 8.41 on acoustic folk, the highest score for that prompt. Neither transcript matched any of the 22 words in the verse. Exploratory scored 8.21 and both transcripts matched all 22 words.</p>
+        <p>For piano jazz and electronic music, Flash placed first on both prompts. Fast XL came closest on jazz, while Fast came closest on electronic music. Small differences may be hard to hear.</p>
+        <p>If you need a specific line, listen to <a href="#pop">the synth pop chorus</a>. Both Detailed and Exploratory matched every word. Fast had the highest production score for that prompt, but the transcripts matched only 14 to 16 of the 21 words.</p>
+      </div>
+    </section>
+
+    <section id="listen" class="chapter">
+      <div>
+        <h2>Listen</h2>
+        <p>We adjusted gain to match all clips at −20 LUFS. The players load 48 kHz stereo FLAC files on demand.</p>
+        <nav class="jump" aria-label="Prompts">
+          <a href="#jazz">Piano jazz</a>
+          <a href="#synth">Electronic</a>
+          <a href="#folk">Acoustic folk</a>
+          <a href="#pop">Synth pop</a>
+        </nav>
+      </div>
+      <div>
+        <section id="jazz" class="prompt" aria-labelledby="jazz-title">
+          <h3 id="jazz-title">Piano jazz <small>Seed 123</small></h3>
+          <p>Intimate felt piano, brushes on snare and warm upright bass, relaxed instrumental jazz</p>
+          <ul role="list" class="tracks">
+            <li><strong>Flash</strong><span>8.02 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Flash, Piano jazz" src="audio/flash-jazz.flac"></audio></li>
+            <li><strong>Fast XL</strong><span>7.89 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Fast XL, Piano jazz" src="audio/xl-turbo-jazz.flac"></audio></li>
+            <li><strong>Fast</strong><span>7.54 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Fast, Piano jazz" src="audio/turbo-jazz.flac"></audio></li>
+            <li><strong>Detailed</strong><span>7.49 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Detailed, Piano jazz" src="audio/sft-jazz.flac"></audio></li>
+            <li><strong>Exploratory</strong><span>6.40 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Exploratory, Piano jazz" src="audio/base-jazz.flac"></audio></li>
+          </ul>
+        </section>
+        <section id="synth" class="prompt" aria-labelledby="synth-title">
+          <h3 id="synth-title">Electronic <small>Seed 755</small></h3>
+          <p>Instrumental electronic dance music, bright plucked synth melody with deep pulsing bass, crisp hi hats, wide stereo pads and a tight four on the floor kick, 122 bpm</p>
+          <ul role="list" class="tracks">
+            <li><strong>Flash</strong><span>8.42 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Flash, Electronic" src="audio/flash-synth.flac"></audio></li>
+            <li><strong>Fast XL</strong><span>8.10 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Fast XL, Electronic" src="audio/xl-turbo-synth.flac"></audio></li>
+            <li><strong>Fast</strong><span>8.33 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Fast, Electronic" src="audio/turbo-synth.flac"></audio></li>
+            <li><strong>Detailed</strong><span>8.07 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Detailed, Electronic" src="audio/sft-synth.flac"></audio></li>
+            <li><strong>Exploratory</strong><span>7.93 <small>PQ</small></span>
+              <audio controls preload="none" aria-label="Exploratory, Electronic" src="audio/base-synth.flac"></audio></li>
+          </ul>
+        </section>
+        <section id="folk" class="prompt" aria-labelledby="folk-title">
+          <h3 id="folk-title">Acoustic folk <small>Seed 317</small></h3>
+          <p>Acoustic folk song in English, intimate clear female lead singing from the first beat over fingerpicked guitar, soft strings and gentle bass, 96 bpm</p>
+          <blockquote>[Verse]<br>Paper boats on silver streams<br>Carry all my little dreams<br>Past the bridge and out of sight<br>Down the river into night</blockquote>
+          <ul role="list" class="tracks">
+            <li><strong>Flash</strong><span>8.41 <small>PQ</small></span><span>0/22 <small>words</small></span>
+              <audio controls preload="none" aria-label="Flash, Acoustic folk" src="audio/flash-folk.flac"></audio></li>
+            <li><strong>Fast XL</strong><span>8.29 <small>PQ</small></span><span>14–17/22 <small>words</small></span>
+              <audio controls preload="none" aria-label="Fast XL, Acoustic folk" src="audio/xl-turbo-folk.flac"></audio></li>
+            <li><strong>Fast</strong><span>8.20 <small>PQ</small></span><span>0/22 <small>words</small></span>
+              <audio controls preload="none" aria-label="Fast, Acoustic folk" src="audio/turbo-folk.flac"></audio></li>
+            <li><strong>Detailed</strong><span>8.24 <small>PQ</small></span><span>10/22 <small>words</small></span>
+              <audio controls preload="none" aria-label="Detailed, Acoustic folk" src="audio/sft-folk.flac"></audio></li>
+            <li><strong>Exploratory</strong><span>8.21 <small>PQ</small></span><span>22/22 <small>words</small></span>
+              <audio controls preload="none" aria-label="Exploratory, Acoustic folk" src="audio/base-folk.flac"></audio></li>
+          </ul>
+        </section>
+        <section id="pop" class="prompt" aria-labelledby="pop-title">
+          <h3 id="pop-title">Synth pop <small>Seed 903</small></h3>
+          <p>Upbeat English synth pop chorus, clear soulful male lead singing from the first beat over punchy drums, electric bass and shimmering synths, 118 bpm</p>
+          <blockquote>[Chorus]<br>Turn the corner, catch the light<br>Paint the city blue tonight<br>Every window knows our name<br>Every street becomes a stage</blockquote>
+          <ul role="list" class="tracks">
+            <li><strong>Flash</strong><span>8.26 <small>PQ</small></span><span>6/21 <small>words</small></span>
+              <audio controls preload="none" aria-label="Flash, Synth pop" src="audio/flash-pop.flac"></audio></li>
+            <li><strong>Fast XL</strong><span>8.20 <small>PQ</small></span><span>11–16/21 <small>words</small></span>
+              <audio controls preload="none" aria-label="Fast XL, Synth pop" src="audio/xl-turbo-pop.flac"></audio></li>
+            <li><strong>Fast</strong><span>8.31 <small>PQ</small></span><span>14–16/21 <small>words</small></span>
+              <audio controls preload="none" aria-label="Fast, Synth pop" src="audio/turbo-pop.flac"></audio></li>
+            <li><strong>Detailed</strong><span>7.81 <small>PQ</small></span><span>21/21 <small>words</small></span>
+              <audio controls preload="none" aria-label="Detailed, Synth pop" src="audio/sft-pop.flac"></audio></li>
+            <li><strong>Exploratory</strong><span>7.97 <small>PQ</small></span><span>21/21 <small>words</small></span>
+              <audio controls preload="none" aria-label="Exploratory, Synth pop" src="audio/base-pop.flac"></audio></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="method" class="chapter">
+      <div><h2>Method</h2><p>Cantis 1.4.0, build 14<br>Apple M4 Pro, 48 GB<br>macOS 27.3</p></div>
+      <div>
+        <h3>Generation</h3>
+        <p>We tested the Core AI renderer from the source revision of Cantis 1.4.0 for Mac with “Use less memory” off. For each prompt we held the seed, length, words and variance (0.5) constant across models. We used the first take and applied no personal sounds or reference audio. A shared seed does not guarantee the same musical arrangement across models.</p>
+        <p>ACE Music v1 Flash used its 4-bit language model and 15 diffusion steps. The ACE-Step v1.5 models used their Cantis defaults. Fast (Turbo) and Fast XL (XL Turbo) used eight steps. Detailed (SFT) and Exploratory (Base) used 60 steps with guidance set to 15. Fast XL requires a Mac with at least 24 GB of unified memory.</p>
+        <h3>Production quality</h3>
+        <p>We ran <a href="https://github.com/facebookresearch/audiobox-aesthetics">AudioBox Aesthetics</a> on the original WAV files before adjusting playback levels. We averaged the unrounded production quality scores for the two instrumentals and, separately, the two songs. The vocal mix score includes the backing track. It cannot tell us how natural the voice sounds in isolation.</p>
+        <h3>Lyric matching</h3>
+        <p>We transcribed each song twice using <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> with small.en and large-v3-turbo. We lowercased the text, kept English letter sequences and counted matching words in order with <a href="https://github.com/jitsi/jiwer">JiWER</a>. We summed each recognizer’s matches across the 22-word verse and 21-word chorus. Extra words do not reduce the count.</p>
+        <h3>Limits</h3>
+        <p>This is a small automated comparison. We tested one seed per prompt and only English lyrics. A 15-second cutoff can exclude a late vocal entrance, and a recognizer can miss words a listener understands. The results cannot establish a universal ranking, long-form coherence or listener preference.</p>
+        <p class="print-url">Audio and data at https://aer.app/cantis/whitepaper/</p>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="aer-footer">
+  <div class="wrap">
+    <div><h2>Cantis</h2><ul role="list"><li><a href="/cantis/">Cantis for Mac</a></li><li><a href="https://github.com/Team-AER/Cantis">Source code</a></li></ul></div>
+    <div><h2>Team AER</h2><ul role="list"><li><a href="/">aer.app</a></li><li><a href="/#projects">All apps</a></li></ul></div>
+    <div><h2>Other apps</h2><ul role="list"><li><a href="/polyjuicevoice/">PolyJuiceVoice</a></li><li><a href="/subtly/">Subtly</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -154,3 +154,70 @@ test('Mewmodoro iPhone tour and optional sync information ship together', async 
     assert.doesNotMatch(content, /No network connections of any kind|Everything the app knows stays on your Mac/);
   }
 });
+
+test('Cantis whitepaper ships four matched prompts per model and reports the CSV results', async () => {
+  const root = 'cantis/whitepaper/';
+  assert.ok((await read('cantis/index.html')).includes('href="/' + root + '"'));
+  const paper = await read(root + 'index.html');
+  for (const asset of ['paper.css', 'paper.js', 'jazz.svg', 'results.csv']) {
+    assert.ok(paper.includes('"' + asset));
+    await read(root + asset);
+  }
+  const rows = (await read(root + 'results.csv')).trim().split('\n').slice(1).map(line => line.split(','));
+  assert.equal(rows.length, 20);
+  const clips = [...paper.matchAll(/<audio controls preload="none" aria-label="([^"]+)" src="([^"]+)"/g)];
+  assert.equal(clips.length, 20);
+  assert.equal(new Set(clips.map(match => match[2])).size, 20);
+  for (const [model, prompt, , , , , , path] of rows) {
+    assert.ok(clips.some(([, label, src]) => label === model + ', ' + prompt && src === path));
+    const file = await readFile(new URL(root + path, dist));
+    assert.equal(file.toString('ascii', 0, 4), 'fLaC');
+    // FLAC STREAMINFO packs rate, channels, depth and sample count into 64 bits.
+    const info = file.readBigUInt64BE(18);
+    assert.equal(info >> 44n, 48000n);
+    assert.equal((info >> 41n) & 7n, 1n);
+    assert.equal(info & 0xfffffffffn, 720000n);
+  }
+  const table = paper.match(/<tbody>([\s\S]*?)<\/tbody>/)[1].replace(/<\/?strong>/g, '');
+  for (const model of ['Flash', 'Fast XL', 'Fast', 'Detailed', 'Exploratory']) {
+    const samples = rows.filter(row => row[0] === model);
+    assert.deepEqual(samples.map(row => row[1]), ['Piano jazz', 'Electronic', 'Acoustic folk', 'Synth pop']);
+    const mean = (a, b) => ((Number(samples[a][3]) + Number(samples[b][3])) / 2).toFixed(2);
+    const totals = [4, 5].map(i => Number(samples[2][i]) + Number(samples[3][i]));
+    const words = [...new Set(totals)].sort((a, b) => a - b).join('–');
+    assert.ok(table.includes('>' + model + '</th><td>' + mean(0, 1) + '</td><td>' + mean(2, 3) + '</td><td>' + words + '/43</td>'), model);
+  }
+});
+
+test('treble study links three aligned versions of each take and reports the published data', async () => {
+  const root = 'cantis/whitepaper/treble/';
+  assert.ok((await read('cantis/index.html')).includes('href="/' + root + '"'));
+  assert.ok((await read('cantis/whitepaper/index.html')).includes('href="treble/"'));
+  const study = await read(root + 'index.html');
+  const spectra = JSON.parse(await read(root + 'spectra.json'));
+  const takes = [...study.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(takes).size, 3);
+  for (const take of takes) {
+    assert.equal(spectra[take].length, 3);
+    for (const bands of spectra[take]) {
+      assert.equal(bands.length, 200);
+      assert.ok(bands.every(Number.isFinite));
+    }
+    for (const name of [take + '-cut', take + '-restored', '../audio/' + take]) {
+      const file = await readFile(new URL(root + name + '.flac', dist));
+      assert.equal(file.toString('ascii', 0, 4), 'fLaC');
+      const info = file.readBigUInt64BE(18);
+      assert.equal(info >> 44n, 48000n);
+      assert.equal((info >> 41n) & 7n, 1n);
+      assert.equal(info & 0xfffffffffn, 720000n);
+    }
+  }
+  const rows = (await read(root + 'results.csv')).trim().split('\n').map(line => line.split(','));
+  const summary = rows.filter(([set]) => set === 'test' || set === 'cantis');
+  assert.equal(summary.length, 4);
+  for (const [set, hz, n, filtered, prior, current, , , , wins] of summary) {
+    const label = (set === 'test' ? 'Music' : 'Cantis') + ' · ' + Number(hz) / 1000 + ' kHz';
+    const scores = [filtered, prior, current].map(score => Number(score).toFixed(3));
+    assert.ok(study.includes('>' + label + '</th><td>' + scores.join('</td><td>') + '</td><td>' + wins + '/' + n + '</td>'), label);
+  }
+});

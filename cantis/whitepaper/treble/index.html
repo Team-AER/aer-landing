@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can you hear the missing treble? | Cantis</title>
+  <meta name="description" content="Switch between the same passage before and after treble restoration. A listening study of 61 recordings and 20 Cantis takes on Apple silicon.">
+  <link rel="canonical" href="https://aer.app/cantis/whitepaper/treble/">
+  <meta property="og:title" content="Can you hear the missing treble? | Cantis">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aer.app/cantis/whitepaper/treble/">
+  <meta name="theme-color" content="#08080a">
+  <link rel="icon" href="/cantis/assets/app-icon.png">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="../paper.css?v=20261226">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#paper">Skip to the whitepaper</a>
+<div class="aer-strip">
+  <div class="wrap">
+    <a href="/"><img class="aer-strip__mark" src="/assets/brand/icon-192-20261010.png" width="28" height="28" alt="">Team AER</a>
+    <nav class="aer-strip__links" aria-label="Team AER">
+      <a href="/#projects">All apps</a>
+      <a href="https://github.com/Team-AER">GitHub</a>
+    </nav>
+  </div>
+</div>
+<header>
+  <nav class="wrap" aria-label="Whitepaper">
+    <a class="brand" href="/cantis/">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <rect x=".5" y=".5" width="21" height="21" rx="4" stroke="currentColor"/>
+        <path d="M5 14H8L10 6L12 16L14 10H17" stroke="#6b95ff" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>Cantis
+    </a>
+    <a href="../">Model comparison</a>
+    <a href="#results">Results</a>
+    <button type="button" hidden id="print">Print / Save PDF</button>
+  </nav>
+</header>
+<main class="wrap" id="paper">
+  <article>
+    <div class="intro">
+      <div>
+        <p class="meta">Cantis for Mac <span>/</span> Listening study 02</p>
+        <h1>Can you hear <br>the missing <br><em>treble?</em></h1>
+        <p class="abstract">Listen to the tail of a cymbal. Then listen to the first breath of a word. How much of that detail can a small model put back?</p>
+        <p class="byline">Team AER &nbsp; · &nbsp; 26 December 2026</p>
+      </div>
+      <noscript><p>Enable JavaScript to switch between versions, or download the electronic take as a <a href="flash-synth-cut.flac">filtered</a>, <a href="flash-synth-restored.flac">restored</a> or <a href="../audio/flash-synth.flac">full-range</a> FLAC.</p></noscript>
+      <section hidden class="deck" aria-labelledby="deck-title">
+        <h2 id="deck-title">The same 15 seconds</h2>
+        <label for="take">Choose a take</label>
+        <select id="take">
+          <option value="flash-synth">Electronic · Flash</option>
+          <option value="xl-turbo-folk">Acoustic folk · Fast XL</option>
+          <option value="sft-jazz">Piano jazz · Detailed</option>
+        </select>
+        <figure>
+          <figcaption>Average spectrum <span>48 kHz stereo</span></figcaption>
+          <svg viewBox="0 0 500 220" role="img" aria-label="Spectrum up to 20 kHz. The dotted line is the original. The colored line follows the selected version.">
+            <rect x="300" width="200" height="202" fill="#86e7c7" opacity=".06"/>
+            <path d="M0 52H500 M0 102H500 M0 152H500 M0 202H500" stroke="#ffffff20"/>
+            <path d="M300 0V202" stroke="#86e7c7" stroke-dasharray="4 5"/>
+            <path id="fill"/><path id="line"/><path id="ref"/>
+          </svg>
+          <div class="axis"><span>0</span><span>12 kHz</span><span>20 kHz</span></div>
+        </figure>
+        <div class="modes" role="group" aria-label="Version">
+          <button type="button" aria-pressed="true">Filtered</button>
+          <button type="button" aria-pressed="false">Restored</button>
+          <button type="button" aria-pressed="false">Original</button>
+        </div>
+        <div class="transport">
+          <button type="button" id="play" aria-label="Play">▶</button>
+          <input id="seek" aria-label="Playback position in seconds" type="range" min="0" max="15" value="0" step="0.01">
+          <span id="time">0:00</span>
+          <button type="button" id="speed" aria-label="Half speed" aria-pressed="false">½×</button>
+        </div>
+        <p id="caption" aria-live="polite">We removed everything above 12 kHz. The dotted line shows the original.</p>
+        <a id="file" href="../audio/flash-synth.flac" download>Download original FLAC</a>
+      </section>
+    </div>
+    <section class="chapter">
+      <div><h2>One take,<br>three versions</h2><p>Switch while the music plays. The playhead stays in place.</p></div>
+      <div>
+        <p>When two generators play different arrangements, a better snare can win the comparison before you hear the recording quality. So we started with one performance and made a hole in its spectrum.</p>
+        <p><strong>Filtered</strong> is that recording with the top cut off. <strong>Restored</strong> is what Cantis estimated from the frequencies that survived. <strong>Original</strong> lets you check its work. All three keep the same sample rate, timing and stereo channels. There is no second performance hiding behind a button.</p>
+        <p>Try the folk take at half speed. A sound at 14 kHz now lands at 7 kHz. The voice drops an octave too, but the edges of the consonants become easier to compare. Switch back to normal speed before deciding which version you prefer.</p>
+        <p class="note">The plot averages power over the entire clip in 100 Hz bands. The shaded area begins at 12 kHz. Both lines use the original’s loudest band as the reference, with a floor 80 dB below it.</p>
+      </div>
+    </section>
+    <section class="chapter" id="results">
+      <div><h2>Where it helped</h2><p>61 held-out recordings<br>20 Cantis takes<br>Two cutoffs per recording</p><a class="download" href="results.csv" download>Download results ↓</a></div>
+      <div>
+        <p>The clearest gains came when more treble was missing. At 12 kHz the new processor outscored the previous version on 18 of the 20 Cantis takes, split evenly between instrumentals and songs. At 16 kHz it won just eight. The mean vocal score slipped from 4.461 to 4.459.</p>
+        <table>
+          <caption>Average ViSQOL Audio score · higher is better</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">Filtered</th><th scope="col">1.76M</th><th scope="col">4.52M</th><th scope="col">Wins</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Music · 12 kHz</th><td>3.325</td><td>3.983</td><td>4.142</td><td>54/61</td></tr>
+            <tr><th scope="row">Music · 16 kHz</th><td>4.290</td><td>4.525</td><td>4.550</td><td>48/61</td></tr>
+            <tr><th scope="row">Cantis · 12 kHz</th><td>3.646</td><td>4.032</td><td>4.091</td><td>18/20</td></tr>
+            <tr><th scope="row">Cantis · 16 kHz</th><td>4.414</td><td>4.485</td><td>4.494</td><td>8/20</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Wins count individual clips where 4.52M beat 1.76M. A few larger gains can lift the mean even when most clips score lower. The CSV includes the instrumental and vocal splits and stereo spectral error.</p>
+        <h3>What the score measures</h3>
+        <p>We compared each version with its own unfiltered reference using ViSQOL Audio on mono downmixes. Each held-out recording contributed a fixed eight-second passage. We used all 15 seconds of each take from the <a href="../">five-model comparison</a>. Both processors received the same filtered samples and the known cutoff. The scores measure similarity to a reference. They cannot tell you which mix you’ll like.</p>
+      </div>
+    </section>
+    <section class="chapter">
+      <div><h2>Listening without labels</h2><p>In an A/B/X trial you hear A and B, then one of them again. Which one came back?</p></div>
+      <div>
+        <p>The first round suggested the restoration was hard to hear. An AI listener compared restored clips with their originals and matched just 17 of 40 repeats on fresh passages from the Cantis takes. Then we chose the 12 brightest passages and slowed them down. The same listener matched all 12.</p>
+        <p>That sent us back to the vocal edges and cymbal tails. We trained a second predictor for bright passages and limited how far it could move the first estimate. On the next randomized pass the listener matched seven of those 12. On 20 separate passages at normal speed it matched 12.</p>
+        <blockquote>The most important result was the control. Without any restoration at all, the listener still matched only six of 12 bright passages.</blockquote>
+        <p>That is exactly the count you would expect from guessing. The short mono previews may hide differences, and we repeatedly listened to some of the same material while tuning. One AI listener cannot establish that people hear the versions as identical. That’s why the recordings are here.</p>
+      </div>
+    </section>
+    <section class="chapter">
+      <div><h2>Inside the pass</h2><a class="download" href="https://huggingface.co/Team-AER/cantis-subband-lbm-4.52m">Model and code ↗</a></div>
+      <div>
+        <p>We divided the spectrum into 128 narrow bands. One network works through 16 steps to estimate the missing part. Another follows how quickly energy changes across neighboring frames. A third specializes in bright moments. The processor uses information from both stereo channels to shape the new sound up to 20 kHz. The exact missing waveform is unknowable.</p>
+        <p>Training on Apple silicon covered 11 hours and 49 minutes of music from 300 recordings, 89 releases and 31 artist groups, including folk, piano, musical theatre and electronic music. We grouped known aliases and reduced the influence of the most prolific artist. We kept whole releases apart for training, validation and testing. Artists could appear in more than one split.</p>
+        <p>The <a href="https://arxiv.org/abs/2509.17609">AudioLBM research</a> inspired this independent implementation. The <a href="https://huggingface.co/Team-AER/cantis-subband-lbm-4.52m">model card</a> documents all 65,000 training updates across the three networks and the limitations of the experiment.</p>
+        <h3>In Cantis for Mac</h3>
+        <p>The Mac beta checks each new take before saving. It skips takes that appear to reach 20 kHz. To keep the generator’s output untouched, turn off <strong>Restore treble</strong> under <strong>Settings → General → New takes</strong>. Existing recordings stay as they are.</p>
+        <p class="note">The examples above use the published Python processor. The native Mac implementation uses the same weights with bounded processing windows, its own random stream and automatic cutoff detection. A naturally dark arrangement can fool the detector.</p>
+        <p class="print-url">Audio and data at https://aer.app/cantis/whitepaper/treble/</p>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="aer-footer">
+  <div class="wrap">
+    <div><h2>Cantis</h2><ul role="list"><li><a href="/cantis/">Cantis for Mac</a></li><li><a href="https://github.com/Team-AER/Cantis">Source code</a></li></ul></div>
+    <div><h2>Team AER</h2><ul role="list"><li><a href="/">aer.app</a></li><li><a href="/#projects">All apps</a></li></ul></div>
+    <div><h2>Other apps</h2><ul role="list"><li><a href="/polyjuicevoice/">PolyJuiceVoice</a></li><li><a href="/subtly/">Subtly</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -55,6 +55,10 @@ jobs:
           curl -fsSI "$sample_url" | grep -qi '^content-type: audio/wav'
           test "$(curl -fsS -H 'Range: bytes=0-1023' -o /dev/null -w '%{http_code}' "$sample_url")" = 206
 
+          sample_url=http://127.0.0.1:8080/cantis/whitepaper/audio/flash-jazz.flac
+          curl -fsSI "$sample_url" | grep -qi '^content-type: audio/flac'
+          test "$(curl -fsS -H 'Range: bytes=0-1023' -o /dev/null -w '%{http_code}' "$sample_url")" = 206
+
       - name: Tear down
         if: always()
         run: docker rm -f aer-landing || true

@@ -1,0 +1,21 @@
+model,prompt,seed,production_quality,words_small_en,words_large_v3_turbo,words_requested,clip
+Flash,Piano jazz,123,8.024653434753418,,,,audio/flash-jazz.flac
+Fast XL,Piano jazz,123,7.886226654052734,,,,audio/xl-turbo-jazz.flac
+Fast,Piano jazz,123,7.540055751800537,,,,audio/turbo-jazz.flac
+Detailed,Piano jazz,123,7.487603664398193,,,,audio/sft-jazz.flac
+Exploratory,Piano jazz,123,6.397698879241943,,,,audio/base-jazz.flac
+Flash,Electronic,755,8.422161102294922,,,,audio/flash-synth.flac
+Fast XL,Electronic,755,8.100003242492676,,,,audio/xl-turbo-synth.flac
+Fast,Electronic,755,8.32886791229248,,,,audio/turbo-synth.flac
+Detailed,Electronic,755,8.070897102355957,,,,audio/sft-synth.flac
+Exploratory,Electronic,755,7.930409908294678,,,,audio/base-synth.flac
+Flash,Acoustic folk,317,8.409768104553223,0,0,22,audio/flash-folk.flac
+Fast XL,Acoustic folk,317,8.291112899780273,14,17,22,audio/xl-turbo-folk.flac
+Fast,Acoustic folk,317,8.202437400817871,0,0,22,audio/turbo-folk.flac
+Detailed,Acoustic folk,317,8.235310554504395,10,10,22,audio/sft-folk.flac
+Exploratory,Acoustic folk,317,8.211280822753906,22,22,22,audio/base-folk.flac
+Flash,Synth pop,903,8.256623268127441,6,6,21,audio/flash-pop.flac
+Fast XL,Synth pop,903,8.202394485473633,11,16,21,audio/xl-turbo-pop.flac
+Fast,Synth pop,903,8.312479972839355,16,14,21,audio/turbo-pop.flac
+Detailed,Synth pop,903,7.810367584228516,21,21,21,audio/sft-pop.flac
+Exploratory,Synth pop,903,7.9667181968688965,21,21,21,audio/base-pop.flac
